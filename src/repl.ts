@@ -1,15 +1,6 @@
 import { createInterface } from "node:readline";
-
-export function cleanInput(input: string): string[] {
-  if (input.length === 0) {
-    return [""];
-  }
-
-  const splittedInput = input.split(" ");
-  const filteredInput = splittedInput.filter((word: string): boolean => word !== "");
-
-  return filteredInput.map((word) => word.toLowerCase());
-}
+import { cleanInput } from "./utils/cleanInput.js";
+import { getCommands } from "./commands/getCommands.js";
 
 
 export function startREPL() {
@@ -26,8 +17,16 @@ export function startREPL() {
       readline.prompt();
     }
 
+    const availableCommands = getCommands();
     const parsedInput: string[] = cleanInput(line);
-    console.log(`Your command was: ${parsedInput[0]}`);
+
+    try {
+      const command = availableCommands[parsedInput[0]];
+      command.callback(availableCommands)
+    } catch (error) {
+      console.log("Unknown command")
+    }
+    
     readline.prompt();
 
   })
