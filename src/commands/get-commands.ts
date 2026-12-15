@@ -1,8 +1,9 @@
 import { commandExit } from "./command-exit.js";
 import { commandHelp } from "./command-help.js";
-import { commandMap } from "./command-map.js"
+import { commandMapForward, commandMapBack } from "./command-map.js";
 
-import type { CLICommand } from "../state.js";
+
+import type { CLICommand } from "../types/cli-command.js";
 
 export function getCommands(): Record<string, CLICommand> {
     return {
@@ -18,9 +19,14 @@ export function getCommands(): Record<string, CLICommand> {
         },
         map: {
             name: "map",
-            description: "List location areas in the Pokemon world",
-            callback: commandMap,
-        }
+            description: "Get the next page of locations",
+            callback: commandMapForward,
+        },
+        mapb: {
+            name: "mapb",
+            description: "Get the previous page of locations",
+            callback: commandMapBack,
+        },
         // can add more commands here
     };
 }
