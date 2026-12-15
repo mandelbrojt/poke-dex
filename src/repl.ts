@@ -1,8 +1,8 @@
-import type { State } from "./state.js";
+import type { State } from "./types/repl-state.js";
 import { cleanInput } from "./utils/clean-input.js";
 
 
-export function startREPL(state: State) {
+export async function startREPL(state: State) {
   state.readline.prompt();
   
   state.readline.on("line", async (input: string) => {
@@ -23,9 +23,9 @@ export function startREPL(state: State) {
     }
 
     try {
-      command.callback(state);
+      await command.callback(state);
     } catch (error) {
-      console.log(error);
+      console.log((error as Error).message);
     }
     
     state.readline.prompt();
