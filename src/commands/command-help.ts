@@ -1,7 +1,7 @@
-import type { State } from "../state.js";
+import type { State } from "../types/repl-state.js";
 
 
-export function commandHelp(state: State): void {
+export async function commandHelp(state: State) {
     console.log();
     console.log("Welcome to the Pokedex!");
     console.log("Usage:");
