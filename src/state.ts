@@ -1,5 +1,5 @@
 import { createInterface, type Interface } from "readline";
-import { getCommands } from "./commands/getCommands.js";
+import { getCommands } from "./commands/get-commands.js";
 
 export type CLICommand = {
     name: string;
