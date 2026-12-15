@@ -1,4 +1,4 @@
-import { cleanInput } from "../utils/cleanInput.js";
+import { cleanInput } from "../utils/clean-input.js";
 import { describe, expect, test } from "vitest";
 
 

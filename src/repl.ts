@@ -1,5 +1,5 @@
 import type { State } from "./state.js";
-import { cleanInput } from "./utils/cleanInput.js";
+import { cleanInput } from "./utils/clean-input.js";
 
 
 export function startREPL(state: State) {
