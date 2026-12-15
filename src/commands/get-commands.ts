@@ -1,6 +1,6 @@
-import { commandExit } from "./commandExit.js";
-import { commandHelp } from "./commandHelp.js";
-import { commandMap } from "./commandMap.js"
+import { commandExit } from "./command-exit.js";
+import { commandHelp } from "./command-help.js";
+import { commandMap } from "./command-map.js"
 
 import type { CLICommand } from "../state.js";
 
