@@ -1,14 +1,28 @@
-import type { State } from "../state.js";
+import type { State } from "../types/repl-state.js";
 
-export async function commandMap(state: State): Promise<T> {
-    const url = 'https://pokeapi.co/api/v2/location-area/';
-    const options = {method: 'GET'};
 
-    try {
-        const response = await fetch(url, options);
-        const data = await response.json()
-    } catch (error) {
-        console.error(error);
+export async function commandMapForward(state: State) {
+    const locations = await state.api.fetchLocations(state.nextLocationsURL);
+
+    state.nextLocationsURL = locations.next;
+    state.prevLocationsURL = locations.previous;
+
+    for (const loc of locations.results) {
+        console.log(loc.name);
+    }
+}
+
+export async function commandMapBack(state: State) {
+    if (!state.prevLocationsURL) {
+        throw new Error("you're on the first page");
     }
 
+    const locations = await state.api.fetchLocations(state.prevLocationsURL);
+
+    state.nextLocationsURL = locations.next;
+    state.prevLocationsURL = locations.previous;
+
+    for (const loc of locations.results) {
+        console.log(loc.name);
+    }
 }
