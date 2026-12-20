@@ -3,7 +3,7 @@ import { getCommands } from "./commands/get-commands.js";
 import { PokeAPI } from "./classes/poke-api.js";
 
 
-export function initState() {
+export function initState(cacheIntervalMS: number) {
     const readLine = createInterface({
         input: process.stdin,
         output: process.stdout,
@@ -13,7 +13,7 @@ export function initState() {
     return {
         readline: readLine,
         commands: getCommands(),
-        api: new PokeAPI(300_000),
+        api: new PokeAPI(cacheIntervalMS),
         nextLocationsURL: "",
         prevLocationsURL: "",
     }
