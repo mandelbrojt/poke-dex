@@ -1,11 +1,14 @@
 import type { ShallowLocations } from "../types/shallow-locations.js";
 import type { Location } from "../types/location.js";
+import { Cache } from "../cache/pokecache.js";
 
 
 export class PokeAPI {
     private static readonly baseURL = "https://pokeapi.co/api/v2";
 
-    constructor() { }
+    constructor(cacheIntervalMS: number) {
+        const cache = new Cache(cacheIntervalMS);
+    }
 
     async fetchLocations(pageURL?: string): Promise<ShallowLocations> {
         const url = pageURL || `${PokeAPI.baseURL}/location-area`;
