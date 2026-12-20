@@ -13,7 +13,7 @@ export function initState() {
     return {
         readline: readLine,
         commands: getCommands(),
-        api: new PokeAPI(),
+        api: new PokeAPI(300_000),
         nextLocationsURL: "",
         prevLocationsURL: "",
     }
