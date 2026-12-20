@@ -1,6 +1,6 @@
 import type { Interface } from "node:readline";
 import type { CLICommand } from "./cli-command.js";
-import { PokeAPI } from "../classes/poke-api.js";
+import { PokeAPI } from "../api/poke-api.js";
 
 export type State = {
     readline: Interface;

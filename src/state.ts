@@ -1,6 +1,6 @@
 import { createInterface } from "readline";
 import { getCommands } from "./commands/get-commands.js";
-import { PokeAPI } from "./classes/poke-api.js";
+import { PokeAPI } from "./api/poke-api.js";
 
 
 export function initState(cacheIntervalMS: number) {
