@@ -3,6 +3,7 @@ import { commandHelp } from "./command-help.js";
 import { commandMapForward, commandMapBack } from "./command-map.js";
 import { commandExplore } from "./command-explore.js";
 import { commandCatch } from "./command-catch.js";
+import { commandInspect } from "./command-inspect.js";
 
 
 import type { CLICommand } from "../types/cli-command.js";
@@ -38,6 +39,11 @@ export function getCommands(): Record<string, CLICommand> {
             name: "catch",
             description: "Catch a Pokémon",
             callback: commandCatch,
+        },
+        inspect: {
+            name: "inspect",
+            description: "Display name, height, weight, stats and types of a Pokémon",
+            callback: commandInspect,
         },
         // can add more commands here
     };
