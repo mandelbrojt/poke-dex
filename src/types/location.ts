@@ -1,4 +1,7 @@
 export type Location = {
+    id: number;
+    name: string;
+    game_index: number;
     encounter_method_rates: {
         encounter_method: {
             name: string;
@@ -12,13 +15,10 @@ export type Location = {
             };
         }[];
     }[];
-    game_index: number;
-    id: number;
     location: {
         name: string;
         url: string;
     };
-    name: string;
     names: {
         language: {
             name: string;
