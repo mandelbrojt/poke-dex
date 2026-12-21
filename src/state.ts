@@ -16,5 +16,6 @@ export function initState(cacheIntervalMS: number) {
         api: new PokeAPI(cacheIntervalMS),
         nextLocationsURL: "",
         prevLocationsURL: "",
+        pokedex: {},
     }
 }
