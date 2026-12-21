@@ -32,4 +32,3 @@ export async function startREPL(state: State) {
     state.readline.prompt();
   })
 }
-
